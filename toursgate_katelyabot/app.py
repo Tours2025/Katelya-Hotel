@@ -12,6 +12,16 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
+def esc(value):
+    """Escape user-supplied text so Telegram's Markdown parser accepts it."""
+    return (str(value or '')
+            .replace('\\', '\\\\')
+            .replace('_', '\\_')
+            .replace('*', '\\*')
+            .replace('`', '\\`')
+            .replace('[', '\\['))
+
 # Load environment variables
 load_dotenv()
 
@@ -60,6 +70,7 @@ def send_reservation():
         guide_language = data.get('guideLanguage', '')
         room = data.get('room', 'Not staying at hotel')
         special_interests = data.get('specialInterests', '')
+        interest = data.get('interest', data.get('specialInterests', ''))
         notes = data.get('notes', 'No notes provided')
         
         # Format the message based on service type
@@ -75,6 +86,19 @@ def send_reservation():
 ⏱️ *Time:* {tour_time}
 🛏️ *Room Number:* {room}
 📝 *Notes:* {notes}
+            """
+        elif "Turkish Rugs" in service_type or "NT Rugs" in service_type:
+            # Format for Turkish Rugs / Fur appointments
+            message = f"""
+🧶 *NEW TURKISH RUGS & FUR APPOINTMENT* 🧶
+
+👤 *Name:* {esc(name)}
+📞 *Phone:* {esc(phone)}
+📅 *Date:* {esc(tour_date)}
+👥 *Number of Guests:* {esc(participants)}
+🎯 *Interest:* {esc(interest)}
+🛏️ *Room Number:* {esc(room)}
+📝 *Additional Notes:* {esc(notes)}
             """
         else:
             # Format for tour guide service (default)

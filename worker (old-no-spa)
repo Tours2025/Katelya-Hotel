@@ -83,6 +83,9 @@ export default {
       try {
         const data = await request.json();
 
+        // Escape user-supplied text so Telegram's Markdown parser never rejects a message
+        const esc = (value) => String(value ?? '').replace(/\\/g, '\\\\').replace(/([_*`\[])/g, '\\$1');
+
         // Extract reservation details (flexible mapping)
         const name = data.name || '';
         const phone = data.phone || '';
@@ -104,6 +107,7 @@ export default {
         const guide_language = data.guideLanguage || '';
         const room = data.room || 'Not staying at hotel';
         const special_interests = data.specialInterests || '';
+        const interest = data.interest || data.specialInterests || '';
         const notes = data.notes || 'No notes provided';
 
         let message = "";
@@ -121,6 +125,9 @@ export default {
         
         } else if (service_type.includes("SIM Card")) {
           message = `📱 *NEW SIM CARD ORDER* 📱\n\n👤 *Name:* ${name}\n📞 *Phone:* ${phone}\n📅 *Starting Date:* ${tour_date}\n🏨 *Room Number:* ${room}\n📦 *Package:* ${package_type}\n📝 *Additional Notes:* ${notes}`;
+        
+        } else if (service_type.includes("Turkish Rugs") || service_type.includes("NT Rugs")) {
+          message = `🧶 *NEW TURKISH RUGS & FUR APPOINTMENT* 🧶\n\n👤 *Name:* ${esc(name)}\n📞 *Phone:* ${esc(phone)}\n📅 *Date:* ${esc(tour_date)}\n👥 *Number of Guests:* ${esc(participants)}\n🎯 *Interest:* ${esc(interest)}\n🛏️ *Room Number:* ${esc(room)}\n📝 *Additional Notes:* ${esc(notes)}`;
         
         } else if (service_type.includes("Taxi")) {
           message = `🚕 *NEW TAXI SERVICE REQUEST* 🚕\n\n🏨 *Service Type:* ${service_type}\n👤 *Name:* ${name}\n📞 *Phone:* ${phone}\n📅 *Date:* ${tour_date}\n⏱️ *Time:* ${tour_time}\n🛏️ *Room Number:* ${room}\n📝 *Notes:* ${notes}`;

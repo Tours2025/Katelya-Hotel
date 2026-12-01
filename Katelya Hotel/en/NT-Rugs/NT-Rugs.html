@@ -176,6 +176,11 @@
                         <div class="error-message" id="date-error">Date is required</div>
                     </div>
                     <div>
+                        <label for="time">Preferred Time:</label>
+                        <input type="text" id="time" name="time" placeholder="Select time" required>
+                        <div class="error-message" id="time-error">Time is required</div>
+                    </div>
+                    <div>
                         <label for="participants">Number of Guests:</label>
                         <input type="number" id="participants" name="participants" min="1" value="1" required>
                         <div class="error-message" id="participants-error">Number of guests is required</div>
@@ -215,8 +220,18 @@
                 locale: "en",
                 onChange: function() { validateField('date'); }
             });
+            flatpickr("#time", {
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: "H:i",
+                time_24hr: true,
+                minuteIncrement: 15,
+                locale: "en",
+                onChange: function() { validateField('time'); }
+            });
             document.getElementById('name').addEventListener('input', function() { validateField('name'); });
             document.getElementById('phone').addEventListener('input', function() { validateField('phone'); });
+            document.getElementById('time').addEventListener('input', function() { validateField('time'); });
             document.getElementById('participants').addEventListener('input', function() { validateField('participants'); });
         });
 
@@ -224,6 +239,7 @@
             name: 'Name is required',
             phone: 'Phone number is required',
             date: 'Date is required',
+            time: 'Time is required',
             participants: 'Number of guests is required'
         };
 
@@ -252,7 +268,7 @@
         }
 
         function validateForm() {
-            const requiredFields = ['name', 'phone', 'date', 'participants'];
+            const requiredFields = ['name', 'phone', 'date', 'time', 'participants'];
             let isValid = true;
             for (const field of requiredFields) {
                 if (!validateField(field)) isValid = false;
@@ -273,6 +289,7 @@
                 name: document.getElementById('name').value.trim(),
                 phone: document.getElementById('phone').value.trim(),
                 date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
                 participants: document.getElementById('participants').value,
                 interest: interest,
                 specialInterests: interest,

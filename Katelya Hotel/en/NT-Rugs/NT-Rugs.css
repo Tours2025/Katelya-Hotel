@@ -395,13 +395,13 @@ main {
 }
 
 .datetime-container {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
 .datetime-container > div {
-    width: 48%;
+    width: 100%;
 }
 
 /* Responsive */
@@ -428,11 +428,8 @@ main {
         grid-template-columns: 1fr;
     }
     .datetime-container {
-        flex-direction: column;
+        grid-template-columns: 1fr;
         gap: 0;
-    }
-    .datetime-container > div {
-        width: 100%;
     }
     .cruise-image-header {
         height: 250px;

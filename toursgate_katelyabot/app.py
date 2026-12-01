@@ -70,7 +70,6 @@ def send_reservation():
         guide_language = data.get('guideLanguage', '')
         room = data.get('room', 'Not staying at hotel')
         special_interests = data.get('specialInterests', '')
-        interest = data.get('interest', data.get('specialInterests', ''))
         notes = data.get('notes', 'No notes provided')
         
         # Format the message based on service type
@@ -90,15 +89,16 @@ def send_reservation():
         elif "Turkish Rugs" in service_type or "NT Rugs" in service_type:
             # Format for Turkish Rugs / Fur appointments
             message = f"""
-🧶 *NEW TURKISH RUGS & FUR APPOINTMENT* 🧶
+🏨 *NEW SERVICE REQUEST* 🏨
 
+🏨 *Service Type:* {esc(service_type)}
 👤 *Name:* {esc(name)}
 📞 *Phone:* {esc(phone)}
 📅 *Date:* {esc(tour_date)}
-👥 *Number of Guests:* {esc(participants)}
-🎯 *Interest:* {esc(interest)}
+⏱️ *Time:* {esc(tour_time)}
+👥 *Participants:* {esc(participants)}
 🛏️ *Room Number:* {esc(room)}
-📝 *Additional Notes:* {esc(notes)}
+📝 *Notes:* {esc(notes)}
             """
         else:
             # Format for tour guide service (default)
